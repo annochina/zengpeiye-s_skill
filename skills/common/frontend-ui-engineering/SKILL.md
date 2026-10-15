@@ -1,6 +1,6 @@
 ---
 name: frontend-ui-engineering
-description: 构建生产质量、可访问且响应式的用户界面。开发或修改页面、组件、布局、状态管理，满足 WCAG，或需要避免 AI 生成感时使用。
+description: 构建生产质量、可访问且响应式的用户界面。开发或修改页面、组件、布局、状态管理、UI 文案，满足 WCAG，或需要避免 AI 生成感时使用。
 ---
 
 # Frontend UI Engineering
@@ -16,6 +16,17 @@ Build production-quality user interfaces that are accessible, performant, and vi
 - Implementing responsive layouts
 - Adding interactivity or state management
 - Fixing visual or UX issues
+
+## 前端文案：禁止冗余提示与防御性文案
+
+**把复杂性留给系统，把简洁留给用户。前端不是技术文档，无需解释每一个工程设计决策。**
+
+1. **默认简洁**：只展示用户完成任务所必需的信息。不主动添加解释性、免责声明式、教学式、自我辩护式或技术实现说明性质的文本；不为显得友好、专业或严谨而增加文案。每段新增文本必须有明确的用户价值，无法说明必要性时默认不添加。
+2. **禁止主动添加防御性文案**：如“页面断开不会取消后台任务”“此操作可能需要一些时间”“请注意该功能存在一定限制”“当前结果仅供参考”。除非用户明确要求，或信息会实质性影响操作安全与决策，否则不展示。
+3. **内部机制留在系统中**：后台任务生命周期、网络断线行为、缓存、轮询、重试和接口调用方式等不自动转为 UI 提示。代码仍须正确处理异常、断线、超时和生命周期；处理了技术边界条件，不代表需要向用户解释这些机制。
+4. **使用简短、直接、自然的产品语言**：用“处理中…”表达处理状态；可重试的保存错误用“保存失败，请重试”。按实际状态表达，不展开内部执行或错误处理流程。
+5. **保留必要反馈和警告**：真实错误、任务状态、不可逆操作确认、重要数据丢失风险、安全与合规要求必须正常展示。精简冗余文案时，不得隐藏用户需要知道的重要信息。
+6. **每次修改都自检**：实现或修改前端页面及文案时，检查新增和受影响的文本，主动精简或删除未经要求且不影响安全与决策的免责声明、重复解释、实现细节和过度提示，并确认必要反馈仍然完整。
 
 ## Component Architecture
 
@@ -229,7 +240,6 @@ function TaskList({ tasks }: { tasks: Task[] }) {
       <div role="status" className="text-center py-12">
         <TasksEmptyIcon className="mx-auto h-12 w-12 text-muted" />
         <h3 className="mt-2 text-sm font-medium">No tasks</h3>
-        <p className="mt-1 text-sm text-muted">Get started by creating a new task.</p>
         <Button className="mt-4" onClick={onCreateTask}>Create Task</Button>
       </div>
     );
@@ -325,4 +335,5 @@ After building UI:
 - [ ] Responsive: works at 320px, 768px, 1024px, 1440px
 - [ ] Loading, error, and empty states all handled
 - [ ] Follows the project's design system (spacing, colors, typography)
+- [ ] UI 文案已自检：无冗余解释、防御性提示或不必要的实现细节；必要状态、错误与风险提示完整
 - [ ] No accessibility warnings in dev tools or axe-core

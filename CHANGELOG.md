@@ -79,3 +79,10 @@
 - Changes: 更新通用 `changelog` Skill、Naviai Manip 项目 Skill 和项目仓库规则，要求新增记录使用 `vMAJOR.MINOR.PATCH` 版本标题；版本必须来自 tag、包发布配置或用户确认，历史无版本号记录不回写。
 - Validation: 目标 Skill 元数据和正文检查、`git diff --check` 通过。
 - Next: 后续项目变更先确认版本号，再写入带版本标题的 CHANGELOG 记录。
+
+## 2026-10-15
+
+- Challenge: 将前端简洁文案规范沉淀到跨项目共用的 Skill。
+- Changes: 在 `frontend-ui-engineering` 中加入禁止冗余提示与防御性文案的规则，保留必要状态、错误和风险提示；补充文案自检项，并删除空状态示例中与创建按钮重复的教学提示。
+- Validation: 目标 Skill 通过 `quick_validate.py`；目标文件 `git diff --check` 通过；项目 `.agents/skills/common` 软链接可见更新。
+- Next: 后续前端页面修改按文案自检项检查新增及受影响文本。
