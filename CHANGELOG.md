@@ -86,3 +86,10 @@
 - Changes: 在 `frontend-ui-engineering` 中加入禁止冗余提示与防御性文案的规则，保留必要状态、错误和风险提示；补充文案自检项，并删除空状态示例中与创建按钮重复的教学提示。
 - Validation: 目标 Skill 通过 `quick_validate.py`；目标文件 `git diff --check` 通过；项目 `.agents/skills/common` 软链接可见更新。
 - Next: 后续前端页面修改按文案自检项检查新增及受影响文本。
+
+## 2026-11-23
+
+- Challenge: 将 Matt Pocock 的工程与效率 Skills 纳入个人共享 Skill 库。
+- Changes: 从 `mattpocock/skills` `abeeaf95660ba9e8b7c753eb38f441ca707a8823` 导入 29 个稳定 Skill 至 `skills/common/`，保留已有同名 `code-review`；跳过 Claude Code 专用 hooks Skill 和 `in-progress`/`deprecated` 内容；附带上游 MIT 许可证。
+- Validation: 29 个导入 Skill 均通过 `quick_validate.py`；`git diff --check` 通过。
+- Next: 根据实际使用反馈决定是否同步上游更新。
