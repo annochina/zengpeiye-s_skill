@@ -1,0 +1,5 @@
+interface:
+  display_name: "Migrate to Skills"
+  short_description: "Convert commands and rules into Agent Skills"
+policy:
+  allow_implicit_invocation: false

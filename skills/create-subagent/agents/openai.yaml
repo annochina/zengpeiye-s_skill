@@ -1,0 +1,5 @@
+interface:
+  display_name: "Create Subagent"
+  short_description: "Create a focused Codex subagent"
+policy:
+  allow_implicit_invocation: false

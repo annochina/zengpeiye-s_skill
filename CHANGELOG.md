@@ -46,6 +46,21 @@
 - Changes: 新增 `scripts/git_push.sh`，保留提交、tag、分支查看和远程分支删除功能；改为使用当前仓库的 remote/branch，加入 `--staged-only`、`--force-with-lease` 和删除确认，并由 bootstrap 安装到 `~/.local/bin/`；同步在 `git-workflow` Skill 中记录使用约定。
 - Validation: `bash -n scripts/git_push.sh`、帮助信息、临时 Git 仓库的安全失败路径和 `git diff --check` 通过。
 - Next: 在实际项目中先使用 `--staged-only` 验证提交流程，再按需使用自动 tag。
+- Challenge: 将现有 LeRobot 数据集 Skill 补充为可执行的 LeRobot Dataset v2.1 + ROS 采集转换规范。
+- Changes: 完善 `skills/domain/lerobot-dataset/SKILL.md`，加入 v2.1 目录与元数据契约、ROS 1/ROS 2 rosbag 录制与回放边界、topic 到 feature 的映射规则、时间同步、episode 分段、数据校验、版本迁移和回放安全要求；基线核对 Hugging Face LeRobot `v0.3.3` 官方实现及 ROS 官方 rosbag 文档。
+- Validation: 目标 Skill 通过 `quick_validate.py`；文件共 163 行，低于 Skill 500 行约束；`git diff --check` 通过。
+- Next: 若项目提供实际 ROS topic mapping 或转换脚本，再用最小 bag 样本执行端到端转换与加载验证。
+
+## 2026-08-17
+
+- Challenge: 为中文技术说明提供可复用的自然化改写、AI 写作检查和可选的本地检测工作流。
+- Changes: 新增 `skills/common/naturalize-technical-writing/`；从 `harshaneel/humanize` 引入 `humanize` 和 `ai-check`，从 `Aboudjem/humanizer-skill` 引入 `humanizer`，从 `Shirhussain/humanize` 引入 `humanize-writing` 及其 `references/`、`scripts/`，从 `numen-tech/slopornot` 引入 `agentic-humanizer` 和 `slop-check`。外部 Skill 使用审查过的固定 commit；移除不被 Codex 校验器接受、且不影响正文执行的其他 harness frontmatter 字段。
+- Validation: 7 个 Skill 目录通过 `quick_validate.py`；项目 `.agents/skills/common` 软链接可见全部 7 个 Skill；`git diff --check` 通过。
+- Next: 使用这些 Skill 时，中文技术文档默认优先 `naturalize-technical-writing`；需要模式检测时再调用 `ai-check`、`humanizer` 或 `humanize-writing`；`slop-check` 仅在本机已配置 Slop or Not Pro/MCP 时使用。
+- Challenge: 继续补充中文去味和前端反模板化设计相关的共享 Skill，同时避免同名 Skill 覆盖。
+- Changes: 从 `blader/humanizer` 的固定 commit 引入 `humanizer-blader`，保留原有 `humanizer`；从 `Leonxlnx/taste-skill` 的固定 commit 引入其实际命名为 `design-taste-frontend` 的 Skill。用户提供的另外 8 个 GitHub 地址均返回 Repository not found，未猜测替代仓库。
+- Validation: 新增 2 个 Skill 均通过 `quick_validate.py`；Codex common 发现路径可见；`git diff --check` 通过。
+- Next: 如需继续安装那 8 个项目，请提供有效仓库地址或正确的 owner/repo。
 
 ## 2026-08-19
 
@@ -87,9 +102,20 @@
 - Validation: 目标 Skill 通过 `quick_validate.py`；目标文件 `git diff --check` 通过；项目 `.agents/skills/common` 软链接可见更新。
 - Next: 后续前端页面修改按文案自检项检查新增及受影响文本。
 
+## 2026-10-30
+
+- Challenge: 让程序文案与技术报告面向最终使用者，避免将开发对话和修改经过写入成品。
+- Changes: 新增 `skills/common/user-facing-writing/SKILL.md`；技术文本自然化与前端文案 Skill 引用同一规则，覆盖最终状态表述、历史比较边界、独立阅读和证据保真。
+- Validation: 3 个 Skill 的 `quick_validate.py`、规则引用及全局发现路径检查通过；仅检查本次增量的空白与差异；实际报告保留有效数值、矩阵和测试限制并清除对话式叙述。
+- Next: 后续程序文案与报告交付前，按最终读者视角检查全部受影响文字。
+
 ## 2026-11-23
 
 - Challenge: 将 Matt Pocock 的工程与效率 Skills 纳入个人共享 Skill 库。
 - Changes: 从 `mattpocock/skills` `abeeaf95660ba9e8b7c753eb38f441ca707a8823` 导入 29 个稳定 Skill 至 `skills/common/`，保留已有同名 `code-review`；跳过 Claude Code 专用 hooks Skill 和 `in-progress`/`deprecated` 内容；附带上游 MIT 许可证。
 - Validation: 29 个导入 Skill 均通过 `quick_validate.py`；`git diff --check` 通过。
 - Next: 根据实际使用反馈决定是否同步上游更新。
+- Challenge: 整理已积累的共享 Skill 更新，并让 MCAP 项目约定满足全局 Skill 元数据规范。
+- Changes: 纳入待提交的共享 Skill、工具 Skill 和 LeRobot v2.1 + ROS 数据集规范；为 Naviai Manip 项目 Skill 补齐合法元数据；移除不受支持的 Skill frontmatter 字段，并用 `agents/openai.yaml` 保留手动调用限制。
+- Validation: 全库 102 个 `SKILL.md` 均通过 `quick_validate.py`；45 个 `agents/openai.yaml` 均可解析；`git diff --check` 通过；密钥特征扫描未发现命中。
+- Next: 后续按需拆分独立 Skill 更新并同步上游。

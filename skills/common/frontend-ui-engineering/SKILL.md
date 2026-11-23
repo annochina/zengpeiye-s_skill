@@ -17,6 +17,8 @@ Build production-quality user interfaces that are accessible, performant, and vi
 - Adding interactivity or state management
 - Fixing visual or UX issues
 
+编写或修改程序中的用户文案时，同时遵循[面向最终读者写作](../user-facing-writing/SKILL.md)：呈现当前功能、状态和操作，不将需求确认、开发对话或修改经过写入界面。
+
 ## 前端文案：禁止冗余提示与防御性文案
 
 **把复杂性留给系统，把简洁留给用户。前端不是技术文档，无需解释每一个工程设计决策。**
