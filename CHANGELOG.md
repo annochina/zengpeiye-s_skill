@@ -126,3 +126,8 @@
 - Changes: 新增 `skills/common/model-task-routing/SKILL.md`，明确任务分流、委派范围、回退和调用示例。
 - Validation: 新增 Skill 通过 `quick_validate.py`；Behavior_Tree 项目可通过共享 Skill 软链接访问该文件。
 - Next: 根据实际的端到端耗时和结果复核情况调整分流边界。
+
+- Challenge: 让分流规则适用于使用 Sol 或 Astra 的主会话。
+- Changes: 复杂任务和回退均交给当前主会话，沿用已选模型。
+- Validation: `model-task-routing` 通过 `quick_validate.py`，复杂任务与回退规则均指向当前主会话。
+- Next: 在不同主模型的会话中观察分流结果。
