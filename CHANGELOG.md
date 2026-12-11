@@ -131,3 +131,8 @@
 - Changes: 复杂任务和回退均交给当前主会话，沿用已选模型。
 - Validation: `model-task-routing` 通过 `quick_validate.py`，复杂任务与回退规则均指向当前主会话。
 - Next: 在不同主模型的会话中观察分流结果。
+
+- Challenge: 支持通过全局 `AGENTS.md` 启用默认分流，省去在提示词中指定执行方。
+- Changes: `model-task-routing` 支持自动匹配已启用默认分流的会话，保留用户明确要求的优先级，补充可直接输入的任务示例。
+- Validation: Skill 校验通过。新会话已加载全局规则，脱敏报错示例自动调用 DeepSeek 成功。单文件修复示例自动发起子代理调用，独立验收通过，测试会话在 90 秒时超时，未取得最终回执。
+- Next: 后续使用中观察子代理耗时和最终回执。
