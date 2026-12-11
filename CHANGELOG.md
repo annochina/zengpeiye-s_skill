@@ -119,3 +119,10 @@
 - Changes: 纳入待提交的共享 Skill、工具 Skill 和 LeRobot v2.1 + ROS 数据集规范；为 Naviai Manip 项目 Skill 补齐合法元数据；移除不受支持的 Skill frontmatter 字段，并用 `agents/openai.yaml` 保留手动调用限制。
 - Validation: 全库 102 个 `SKILL.md` 均通过 `quick_validate.py`；45 个 `agents/openai.yaml` 均可解析；`git diff --check` 通过；密钥特征扫描未发现命中。
 - Next: 后续按需拆分独立 Skill 更新并同步上游。
+
+## 2026-12-11
+
+- Challenge: 为跨项目任务固化 Luna、DeepSeek 与 Sol 的调用规则。
+- Changes: 新增 `skills/common/model-task-routing/SKILL.md`，明确任务分流、委派范围、回退和调用示例。
+- Validation: 新增 Skill 通过 `quick_validate.py`；Behavior_Tree 项目可通过共享 Skill 软链接访问该文件。
+- Next: 根据实际的端到端耗时和结果复核情况调整分流边界。
